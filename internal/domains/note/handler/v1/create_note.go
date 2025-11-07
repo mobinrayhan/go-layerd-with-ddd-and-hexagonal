@@ -1,6 +1,8 @@
 package v1
 
 import (
+	"net/http"
+
 	"github.com/gin-gonic/gin"
 	"mobin.dev/internal/domains/note"
 )
@@ -14,5 +16,5 @@ func NewNoteHandler(s *note.Service) *NoteHandler {
 }
 
 func (h NoteHandler) CreateNote(c *gin.Context) {
-
+	c.JSON(http.StatusOK, gin.H{"message": "Hello DI, DDD, HEXAGONAL"})
 }

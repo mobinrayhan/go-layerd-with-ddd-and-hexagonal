@@ -11,7 +11,6 @@ import (
 func main() {
 	config.Load()
 
-	// I should no use it here for hexagonal with multiple db instance
 	db, err := psql.ConnectPgSql()
 
 	if err != nil {
@@ -20,5 +19,7 @@ func main() {
 
 	defer db.Close()
 
-	app.RunServer(db)
+	appInstance := app.NewApp(db)
+	appInstance.Run()
+
 }
